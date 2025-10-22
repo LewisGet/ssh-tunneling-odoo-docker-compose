@@ -3,6 +3,7 @@ version: '3.1'
 services:
   web:
     image: odoo:19.0
+    container_name: web
     depends_on:
       - db
     environment:
@@ -16,6 +17,7 @@ services:
 
   db:
     image: postgres:16
+    container_name: db
     environment:
       - POSTGRES_DB=postgres
       - POSTGRES_USER=odoo
@@ -35,5 +37,5 @@ services:
       - USER_NAME=odoo
       - SSH_PORT=2222
     volumes:
-      - ./authorized_keys:/config/ssh/authorized_keys
-      - ./ssh_config/sshd_config.d:/etc/ssh/sshd_config.d
+      - ./authorized_keys:/config/.ssh/authorized_keys
+      - ./sshd_config:/config/sshd/sshd_config
